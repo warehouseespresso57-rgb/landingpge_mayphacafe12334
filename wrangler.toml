@@ -1,0 +1,21 @@
+name = "we-setup-landing"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+type = "javascript"
+
+[env.production]
+name = "we-setup-landing-prod"
+routes = [
+  { pattern = "we-setup-landing.workers.dev", zone_name = "workers.dev" }
+]
+
+[build]
+command = "npm install"
+cwd = "./"
+
+[[routes]]
+pattern = "*/*"
+zone_id = ""
+
+[observability]
+enabled = true
